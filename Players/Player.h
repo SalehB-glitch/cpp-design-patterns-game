@@ -3,9 +3,23 @@
 
 #include <string>
 
+#include "Character.h"
+#include "Job.h"
 using std::string;
 
+
+
 class Player {
+private:
+    std::unique_ptr<Character> m_character;
+    std::unique_ptr<Job> m_job;
+    string m_name;
+    string m_description;
+    int m_level;
+    int m_force;
+    int m_healthPoints;
+    int m_coins;
+    int m_maxHealthPoints;
 public:
     /**
      * Gets the description of the player
