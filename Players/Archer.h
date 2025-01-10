@@ -1,10 +1,17 @@
 #pragma once
 
-#include "Character.h"
+#include "Player.h"
 
-class Warrior : public Character {
+class Archer : public Player {
 public:
-    std::string getType() const override {
+    Archer(string name, unique_ptr<Character> character)
+        : Player(std::move(name), std::move(character)) {
+            m_coins = 20;
+        }
+
+    ~Archer() override = default;
+
+    string getRole() const override {
         return "Archer";
     }
 };

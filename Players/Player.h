@@ -2,25 +2,43 @@
 #pragma once
 
 #include <string>
+#include <memory>
 
 #include "Character.h"
-#include "Job.h"
-using std::string;
 
+using std::string;
+using std::unique_ptr;
 
 
 class Player {
-private:
-    std::unique_ptr<Character> m_character;
-    std::unique_ptr<Job> m_job;
+protected:
     string m_name;
-    string m_description;
+    //string m_description;
     int m_level;
     int m_force;
     int m_healthPoints;
-    int m_coins;
+    int m_coins; 
     int m_maxHealthPoints;
+    unique_ptr<Character> m_character;
 public:
+
+
+
+
+//////////////////////////  CONSTRUCTOR  //////////////////////////
+Player(string name, unique_ptr<Character> character)
+        : m_name(std::move(name)), m_level(1), m_force(10),
+          m_healthPoints(100), m_coins(0), m_maxHealthPoints(100), m_character(std::move(character)) {}
+
+    virtual ~Player() = default;
+    virtual string getRole() const = 0;
+    virtual int comaptPower() const {
+        return m_force + m_level;
+    }
+
+
+    //////////////////////////////////////////////////////////////
+
     /**
      * Gets the description of the player
      *

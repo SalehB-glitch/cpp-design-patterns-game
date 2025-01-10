@@ -1,10 +1,10 @@
 #pragma once
 
-#include "Job.h"
+#include "Character.h"
 
-class RiskTaking : public Job {
+class Responsible : public Character {
 public:
-    std::string getRole() const override {
+    std::string getType() const override {
         return "Responsible";
     }
 };
