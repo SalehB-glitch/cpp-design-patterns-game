@@ -2,6 +2,9 @@
 #pragma once
 
 #include <iostream>
+#include <deque>
+#include <memory>
+
 
 #include "Players/Player.h"
 #include "Events/Event.h"
@@ -10,6 +13,8 @@
 class MatamStory{
 private:
     unsigned int m_turnIndex;
+    std::deque<std::unique_ptr<Player>> m_players;
+    std::deque<std::unique_ptr<Event>> m_events;
 
     /**
      * Playes a single turn for a player
