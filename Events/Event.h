@@ -2,6 +2,7 @@
 #pragma once
 
 #include "../Players/Player.h"
+#include "Encounter.h"
 
 class Event {
 public:

@@ -35,10 +35,19 @@ Player(string name, unique_ptr<Character> character)
     virtual int comaptPower() const {
         return m_force + m_level;
     }
+    virtual string playSolarEclipse(int buff);
+    virtual string playEncounter(const Encounter& monster);
 
     void heal(int amount);
     int getMaxHealthPoints() const;
     void decreaseCoins(int amount);
+    void setForce(int force);
+    void setHealthPoints(int healthPoints);
+    void setCoins(int coins);
+    void setLevel(int level);
+    void setMaxHealthPoints(int maxHealthPoints);
+    void setCharacter(unique_ptr<Character> character);
+
 
     //////////////////////////////////////////////////////////////
 

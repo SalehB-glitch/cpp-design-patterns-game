@@ -40,3 +40,43 @@ int Player::getMaxHealthPoints() const {
 void Player::decreaseCoins(int amount) {
     m_coins -= amount;
 }
+
+void Player::setForce(int force) {
+    m_force = force;
+}
+
+void Player::setHealthPoints(int healthPoints) {
+    m_healthPoints = healthPoints;
+}
+
+void Player::setCoins(int coins) {
+    m_coins = coins;
+}
+
+void Player::setLevel(int level) {
+    m_level = level;
+}
+
+void Player::setMaxHealthPoints(int maxHealthPoints) {
+    m_maxHealthPoints = maxHealthPoints;
+}
+
+void Player::setCharacter(unique_ptr<Character> character) {
+    m_character = move(character);
+}
+
+string Player::playSolarEclipse(int buff){
+    setForce(getForce() - buff);
+    return getSolarEclipseMessage(*this,buff);
+}
+
+string Player::playEncounter(const Encounter& monster){
+   if(comaptPower() > monster.getPower()){
+       m_coins += monster.getLoot();
+       m_level++;
+       return getEncounterWonMessage(*this,monster.getLoot());
+   } else {
+       m_healthPoints -= monster.getDamage();
+       return getEncounterLostMessage(*this,monster.getDamage());
+   }
+}

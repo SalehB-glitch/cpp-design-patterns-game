@@ -12,4 +12,9 @@ public:
     string getRole() const override {
         return "Magician";
     }
+
+    string playSolarEclipse(int buff) override {
+        setForce(getForce() + buff);
+        return getSolarEclipseMessage(*this,buff);
+    }
 };

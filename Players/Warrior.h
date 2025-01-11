@@ -4,6 +4,8 @@
 
 class Warrior : public Player {
 public:
+    static const int MINIMUM_DAMAGE = 10;
+
     Warrior(string name, unique_ptr<Character> character)
         : Player(std::move(name),std::move(character)) {
             m_healthPoints = 150;
@@ -20,4 +22,15 @@ public:
         return m_force * 2 + m_level;
     }
     
+    string playEncounter(const Encounter& monster) override {
+        if(comaptPower() > monster.getPower()){
+            m_coins += monster.getLoot();
+            m_healthPoints -= MINIMUM_DAMAGE;
+            return getEncounterWonMessage(*this,monster.getLoot());
+        }
+        else{
+            m_healthPoints -= monster.getDamage();
+            return getEncounterLostMessage(*this,monster.getLoot());
+        }
+    }
 };
