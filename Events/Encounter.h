@@ -9,7 +9,7 @@ private:
     int m_damage;
 
 public:
-    Encounter(int power, int loot, int damage)
+    Encounter(int power = 0, int loot = 0, int damage = 0)
         : m_power(power), m_loot(loot), m_damage(damage) {}
 
 
@@ -19,7 +19,7 @@ public:
 
 
     virtual string getType() const = 0;
-    virtual string getDescription() const {
+    virtual string getDescription() const override{
         return getType() + "( power: " + std::to_string(getPower()) + ", loot: " + std::to_string(getLoot()) + ", damage: " + std::to_string(getDamage()) + ")";
     };
 };
