@@ -5,7 +5,6 @@
 #include "../Utilities.h"
 std::string;
 
-#de
 class Character {
 public:
     static const int MINIMUM_HP = 50;
