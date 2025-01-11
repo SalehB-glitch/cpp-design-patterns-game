@@ -36,6 +36,9 @@ Player(string name, unique_ptr<Character> character)
         return m_force + m_level;
     }
 
+    void heal(int amount);
+    int getMaxHealthPoints() const;
+    void decreaseCoins(int amount);
 
     //////////////////////////////////////////////////////////////
 

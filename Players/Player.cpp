@@ -25,3 +25,18 @@ int Player::getCoins() const {
     return m_coins;
 }
 
+
+void Player::heal(int amount) {
+        m_healthPoints += amount;
+        if(m_healthPoints > m_maxHealthPoints){
+            m_healthPoints = m_maxHealthPoints;
+        }
+}
+
+int Player::getMaxHealthPoints() const {
+    return m_maxHealthPoints;
+}
+
+void Player::decreaseCoins(int amount) {
+    m_coins -= amount;
+}
