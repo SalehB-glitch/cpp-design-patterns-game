@@ -22,4 +22,8 @@ public:
     virtual string getDescription() const override{
         return getType() + "( power: " + std::to_string(getPower()) + ", loot: " + std::to_string(getLoot()) + ", damage: " + std::to_string(getDamage()) + ")";
     };
+
+    virtual string playEvent(Player& player) override {
+        return player.playEncounter(*this);
+    }
 };

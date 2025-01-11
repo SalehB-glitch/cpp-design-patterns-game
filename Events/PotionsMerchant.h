@@ -17,4 +17,8 @@ public:
 
     int getCost() const { return m_cost; }
     int getHeal() const { return m_heal; }
+
+    string playEvent(Player& player) override {
+        return player.getCharacter().playPotionsMerchant(player, m_cost, m_heal);
+    }
 };

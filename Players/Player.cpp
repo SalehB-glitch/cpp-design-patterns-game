@@ -65,6 +65,11 @@ void Player::setCharacter(unique_ptr<Character> character) {
     m_character = move(character);
 }
 
+Character& Player::getCharacter() const {
+        return *m_character;
+}
+
+
 string Player::playSolarEclipse(int buff){
     setForce(getForce() - buff);
     return getSolarEclipseMessage(*this,buff);

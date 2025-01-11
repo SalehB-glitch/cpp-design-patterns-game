@@ -41,6 +41,7 @@ Player(string name, unique_ptr<Character> character)
     void heal(int amount);
     int getMaxHealthPoints() const;
     void decreaseCoins(int amount);
+    Character& getCharacter() const ;
     void setForce(int force);
     void setHealthPoints(int healthPoints);
     void setCoins(int coins);
