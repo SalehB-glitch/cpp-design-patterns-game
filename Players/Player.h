@@ -5,11 +5,27 @@
 #include <memory>
 
 #include "Character.h"
+#include "Responsible.h"
+#include "RiskTaking.h"
+#include "Warrior.h"
+#include "Archer.h"
+#include "Magician.h"
+
 
 using std::string;
 using std::unique_ptr;
 
 
+
+
+std::unique_ptr<Character> createCharacter(const std::string& characterType) {
+    if (characterType == "Responsible") {
+        return std::make_unique<Responsible>();
+    } else if (characterType == "RiskTaking") {
+        return std::make_unique<RiskTaking>();
+    }
+    return nullptr;
+}
 class Player {
 protected:
     string m_name;
@@ -26,6 +42,7 @@ public:
 
 
 //////////////////////////  CONSTRUCTOR  //////////////////////////
+
 Player(string name, unique_ptr<Character> character)
         : m_name(std::move(name)), m_level(1), m_force(10),
           m_healthPoints(100), m_coins(0), m_maxHealthPoints(100), m_character(std::move(character)) {}
@@ -48,7 +65,7 @@ Player(string name, unique_ptr<Character> character)
     void setLevel(int level);
     void setMaxHealthPoints(int maxHealthPoints);
     void setCharacter(unique_ptr<Character> character);
-
+    bool isKnockedOut() const;
 
     //////////////////////////////////////////////////////////////
 

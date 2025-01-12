@@ -85,3 +85,7 @@ string Player::playEncounter(const Encounter& monster){
        return getEncounterLostMessage(*this,monster.getDamage());
    }
 }
+
+bool Player::isKnockedOut() const {
+    return m_healthPoints <= 0;
+}

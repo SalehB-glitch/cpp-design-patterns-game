@@ -4,6 +4,7 @@
 
 class Responsible : public Character {
 public:
+    Responsible() : Character() {}
     std::string getType() const override {
         return "Responsible";
     }

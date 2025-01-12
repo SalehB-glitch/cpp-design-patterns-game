@@ -4,6 +4,7 @@
 
 class RiskTaking : public Character {
 public:
+    RiskTaking() : Character() {}
     std::string getType() const override {
         return "RiskTaking";
     }

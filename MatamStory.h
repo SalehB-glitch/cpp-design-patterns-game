@@ -3,19 +3,32 @@
 
 #include <iostream>
 #include <deque>
-
-
+#include <vector>
+#include <algorithm>
+#include<stdexcept>
+#include <cctype>
 
 #include "Players/Player.h"
 #include "Events/Event.h"
 
 
+
+bool isNumber(const std::string& str) {
+    return !str.empty() && std::all_of(str.begin(), str.end(), ::isdigit);
+}
+
 class MatamStory{
 private:
     unsigned int m_turnIndex;
-    std::deque<std::unique_ptr<Player>> m_players;
+    std::vector<std::unique_ptr<Player>> m_players;
     std::deque<std::unique_ptr<Event>> m_events;
+    bool winner;
 
+    //////////////////////////////////////////////////////////////////
+     static const int MAX_TURNS = 10;
+     static bool comparePlayers(const std::unique_ptr<Player>& a, const std::unique_ptr<Player>& b);
+
+     //////////////////////////////////////////////////////////////////
     /**
      * Playes a single turn for a player
      *
@@ -57,4 +70,8 @@ public:
      * @return - void
     */
     void play();
+
+    std::vector<std::unique_ptr<Player>> getSortedPlayers() const;
+    
+
 };

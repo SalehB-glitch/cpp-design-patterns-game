@@ -3,6 +3,12 @@
 
 #include "../Players/Player.h"
 #include "Encounter.h"
+#include "Barlog.h"
+#include "Slime.h"
+#include "Snail.h"
+#include "SolarEclipse.h"
+#include "PotionsMerchant.h"
+#include "Pack.h"
 
 class Event {
 public:
