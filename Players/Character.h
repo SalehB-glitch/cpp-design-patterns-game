@@ -1,8 +1,9 @@
 #pragma once
 
 #include <string>
-
+using std::string;
 #include "../Utilities.h"
+#include "Player.h"
 std::string;
 
 class Character {
@@ -11,7 +12,7 @@ public:
     Character() = default;
     virtual ~Character() = default;
     virtual std::string getType() const = 0;
-    virtual string playPotionsMerchant(Player& player, int cost, int heal) const = 0;
+    virtual std::string playPotionsMerchant(Player& player, int cost, int heal) const = 0;
 };
 
 

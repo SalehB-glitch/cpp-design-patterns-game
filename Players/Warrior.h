@@ -1,13 +1,15 @@
 #pragma once
-
 #include "Player.h"
 
+using std::string;
+
+class Player;
 class Warrior : public Player {
 public:
     static const int MINIMUM_DAMAGE = 10;
 
-    Warrior(string name, unique_ptr<Character> character)
-        : Player(std::move(name),std::move(character)) {
+    Warrior(string name, std::unique_ptr<Character> character)
+        : Player(name,std::move(character)) {
             m_healthPoints = 150;
             m_maxHealthPoints = 150;
         }

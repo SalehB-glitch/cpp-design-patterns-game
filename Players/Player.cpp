@@ -1,4 +1,5 @@
 #include "Player.h"
+using std::string;
 
 string Player::getDescription() const {
     return m_name + ", " + getRole() + " with" + m_character->getType() + "(" +

@@ -1,6 +1,9 @@
 #pragma once
 
 #include "Character.h"
+#include "Player.h"
+
+class Player;
 
 class RiskTaking : public Character {
 public:
@@ -8,7 +11,9 @@ public:
     std::string getType() const override {
         return "RiskTaking";
     }
-    string playPotionsMerchant(Player& player, int cost, int heal) const override {
+    //    virtual string playPotionsMerchant(Player& player, int cost, int heal) const = 0;
+
+    std::string playPotionsMerchant(Player& player, int cost, int heal) const override {
         int counter = 0;
         if(player.getCoins() < cost){
             return getPotionsPurchaseMessage(player,counter);

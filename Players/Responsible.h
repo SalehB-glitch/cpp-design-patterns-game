@@ -8,7 +8,7 @@ public:
     std::string getType() const override {
         return "Responsible";
     }
-    string playPotionsMerchant(Player& player, int cost, int heal) const override {
+    std::string playPotionsMerchant(Player& player, int cost, int heal) const override {
         int counter = 0;
         if(player.getCoins() < cost){
             return getPotionsPurchaseMessage(player,counter);

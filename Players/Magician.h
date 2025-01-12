@@ -1,11 +1,14 @@
 #pragma once
 
 #include "Player.h"
+using std::string;
 
+
+class Player;
 class Magician : public Player {
 public:
-    Magician(string name, unique_ptr<Character> character)
-        : Player(std::move(name), std::move(character)) {}
+    Magician(string name, std::unique_ptr<Character> character)
+        : Player(name, std::move(character)) {}
 
     ~Magician() override = default;
 
