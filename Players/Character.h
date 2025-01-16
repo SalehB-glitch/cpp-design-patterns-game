@@ -1,11 +1,6 @@
 #pragma once
-
-#include <string>
-using std::string;
-#include "../Utilities.h"
 #include "Player.h"
-std::string;
-
+class Utilities;
 class Character {
 public:
     static const int MINIMUM_HP = 50;
@@ -15,4 +10,13 @@ public:
     virtual std::string playPotionsMerchant(Player& player, int cost, int heal) const = 0;
 };
 
-
+/*
+std::unique_ptr<Character> createCharacter(const std::string& characterType) {
+    if (characterType == "Responsible") {
+        return std::make_unique<Responsible>();
+    } else if (characterType == "RiskTaking") {
+        return std::make_unique<RiskTaking>();
+    }
+    return nullptr;
+}
+*/

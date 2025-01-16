@@ -1,9 +1,6 @@
 #pragma once
 
 #include "Character.h"
-#include "Player.h"
-
-class Player;
 
 class RiskTaking : public Character {
 public:

@@ -1,9 +1,8 @@
 #pragma once
+
 #include "Player.h"
+#include "../Events/Encounter.h"
 
-using std::string;
-
-class Player;
 class Warrior : public Player {
 public:
     static const int MINIMUM_DAMAGE = 10;

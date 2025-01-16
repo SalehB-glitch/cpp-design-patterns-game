@@ -1,4 +1,11 @@
 #include "Player.h"
+#include "RiskTaking.h"
+#include "Responsible.h"
+#include <stdexcept>
+
+
+#include "../Events/Encounter.h"
+
 using std::string;
 
 string Player::getDescription() const {
@@ -90,3 +97,13 @@ string Player::playEncounter(const Encounter& monster){
 bool Player::isKnockedOut() const {
     return m_healthPoints <= 0;
 }
+/*
+std::unique_ptr<Character> createCharacter(const std::string& characterType) {
+    if (characterType == "Responsible") {
+        return std::make_unique<Responsible>();
+    } else if (characterType == "RiskTaking") {
+        return std::make_unique<RiskTaking>();
+    }
+    return nullptr;
+}
+*/

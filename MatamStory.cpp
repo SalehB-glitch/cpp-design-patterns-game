@@ -1,5 +1,16 @@
 
 #include "MatamStory.h"
+#include "Events/SolarEclipse.h"
+#include "Events/PotionsMerchant.h"
+#include "Events/Slime.h"
+#include "Events/Snail.h"
+#include "Events/Barlog.h"
+#include "Events/Pack.h"
+#include "Players/Warrior.h"
+#include "Players/Magician.h"
+#include "Players/Archer.h"
+#include "Players/Responsible.h"
+#include "Players/RiskTaking.h"
 
 #include "Utilities.h"
 
@@ -7,6 +18,14 @@
 
 
 
+std::unique_ptr<Character> createCharacter(const std::string& characterType) {
+    if (characterType == "Responsible") {
+        return std::make_unique<Responsible>();
+    } else if (characterType == "RiskTaking") {
+        return std::make_unique<RiskTaking>();
+    }
+    return nullptr;
+}
 
 std::vector<string> extractPack(std::vector<string> words,int index)
 {

@@ -2,6 +2,7 @@
 #pragma once
 
 #include "../Players/Player.h"
+/*
 #include "Encounter.h"
 #include "Barlog.h"
 #include "Slime.h"
@@ -9,7 +10,7 @@
 #include "SolarEclipse.h"
 #include "PotionsMerchant.h"
 #include "Pack.h"
-
+*/
 class Event {
 public:
      virtual ~Event() = default;

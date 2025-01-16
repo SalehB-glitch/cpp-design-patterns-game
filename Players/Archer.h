@@ -1,9 +1,6 @@
 #pragma once
-
 #include "Player.h"
-using std::string;
 
-class Player;
 class Archer : public Player {
 public:
     Archer(string name, std::unique_ptr<Character> character)

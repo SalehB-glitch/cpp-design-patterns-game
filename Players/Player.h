@@ -5,12 +5,7 @@
 #include <memory>
 
 #include "Character.h"
-#include "Responsible.h"
-#include "RiskTaking.h"
-#include "Warrior.h"
-#include "Archer.h"
-#include "Magician.h"
-
+class Utilities;
 
 using std::string;
 using std::unique_ptr;
@@ -102,11 +97,3 @@ Player(string name, unique_ptr<Character> character)
     */
     int getCoins() const;
 };
-std::unique_ptr<Character> createCharacter(const std::string& characterType) {
-    if (characterType == "Responsible") {
-        return std::make_unique<Responsible>();
-    } else if (characterType == "RiskTaking") {
-        return std::make_unique<RiskTaking>();
-    }
-    return nullptr;
-}
