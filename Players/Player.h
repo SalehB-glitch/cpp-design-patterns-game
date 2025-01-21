@@ -4,13 +4,41 @@
 #include <string>
 #include <memory>
 
-#include "Character.h"
-class Utilities;
 
 using std::string;
 using std::unique_ptr;
 
 
+class Player;
+class Character {
+public:
+    static const int MINIMUM_HP = 50;
+    Character() = default;
+    virtual ~Character() = default;
+    virtual std::string getType() const = 0;
+    virtual std::string playPotionsMerchant(Player& player, int cost, int heal) = 0;
+    virtual std::unique_ptr<Character> clone() const = 0;
+};
+
+class Responsible : public Character {
+public:
+    Responsible();
+    Responsible(const Responsible& other);
+    std::string getType() const override;
+    std::string playPotionsMerchant(Player& player, int cost, int heal)  override;
+    std::unique_ptr<Character> clone() const override;
+};
+
+
+
+class RiskTaking : public Character {
+public:
+    RiskTaking();
+    RiskTaking(const RiskTaking& other);
+    std::string getType() const override;
+    std::string playPotionsMerchant(Player& player, int cost, int heal)  override;
+    std::unique_ptr<Character> clone() const override;
+};
 
 
 
@@ -30,8 +58,8 @@ public:
 //////////////////////////  CONSTRUCTOR  //////////////////////////
 
 Player(string name, unique_ptr<Character> character)
-        : m_name(name), m_level(1), m_force(10),
-          m_healthPoints(100), m_coins(0), m_maxHealthPoints(100), m_character(std::move(character)) {}
+        : m_name(name), m_level(1), m_force(5),
+          m_healthPoints(100), m_coins(10), m_maxHealthPoints(100), m_character(std::move(character)) {}
 
     virtual ~Player() = default;
     virtual string getRole() const = 0;
@@ -39,7 +67,9 @@ Player(string name, unique_ptr<Character> character)
         return m_force + m_level;
     }
     virtual string playSolarEclipse(int buff);
-    virtual string playEncounter(const Encounter& monster);
+    //virtual string playEncounter(const Encounter& monster);
+    virtual string playEncounter(int power,int damage,int loot);
+    virtual std::unique_ptr<Player> clone() const = 0;
 
     void heal(int amount);
     int getMaxHealthPoints() const;
@@ -96,4 +126,48 @@ Player(string name, unique_ptr<Character> character)
      * @return - coins of the player
     */
     int getCoins() const;
+};
+
+
+
+
+
+class Warrior : public Player {
+public:
+    static const int MINIMUM_DAMAGE = 10;
+
+    Warrior(std::string name, std::unique_ptr<Character> character);
+    Warrior(const Warrior& other); // Copy constructor
+
+    ~Warrior() override = default;
+
+    std::string getRole() const override;
+
+    int comaptPower() const override;
+    
+    std::string playEncounter(int power,int damage,int loot) override;
+    std::unique_ptr<Player> clone() const override;
+};
+
+class Archer : public Player {
+public:
+    Archer(std::string name, std::unique_ptr<Character> character);
+    Archer(const Archer& other);
+    ~Archer() override = default;
+
+    std::string getRole() const override;
+    std::unique_ptr<Player> clone() const override;
+};
+
+
+class Magician : public Player {
+public:
+    Magician(std::string name, std::unique_ptr<Character> character);
+    Magician(const Magician& other);
+    ~Magician() override = default;
+
+    std::string getRole() const override;
+
+    std::string playSolarEclipse(int buff) override;
+    std::unique_ptr<Player> clone() const override;
 };
