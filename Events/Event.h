@@ -75,11 +75,11 @@ public:
     int getPower() const { return m_power; }
     int getLoot() const { return m_loot; }
     int getDamage() const { return m_damage; }
-
+    void setPower(int power) { m_power = power; }
 
     virtual string getType() const = 0;
     virtual string getDescription() const override{
-        return getType() + "( power: " + std::to_string(getPower()) + ", loot: " + std::to_string(getLoot()) + ", damage: " + std::to_string(getDamage()) + ")";
+        return getType() + " (power " + std::to_string(getPower()) + ", loot " + std::to_string(getLoot()) + ", damage " + std::to_string(getDamage()) + ")";
     };
 
     virtual string playEvent(Player& player) override {
@@ -96,14 +96,14 @@ public:
         return "Pack";
     }
     virtual string getDescription() const override {
-        return "pack of" + std::to_string(m_count) + "members (power: " + std::to_string(getPower()) + ", loot: " + std::to_string(getLoot()) + ", damage: " + std::to_string(getDamage()) + ")";
+        return "Pack of " + std::to_string(m_count) + " members (power " + std::to_string(getPower()) + ", loot " + std::to_string(getLoot()) + ", damage " + std::to_string(getDamage()) + ")";
     };
 };
 
 
 class Slime : public Encounter {
 public:
-    Slime() : Encounter(12, 5, 22) {}
+    Slime() : Encounter(12, 5, 25) {}
 
     string getType() const override {
         return "Slime";
@@ -126,7 +126,15 @@ public:
     Balrog() : Encounter(15, 100, 9001) {}
 
     string getType() const override {
-        return "Barlog";
+        return "Balrog";
+    }
+    void powerUp() {
+        setPower(getPower() + 2);
+    }
+    virtual string playEvent(Player& player) override {
+        int currpower = getPower();
+        powerUp();
+        return player.playEncounter(currpower,getDamage(),getLoot());
     }
 };
 
