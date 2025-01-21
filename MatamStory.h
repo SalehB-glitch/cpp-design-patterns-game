@@ -12,10 +12,11 @@
 #include "Events/Event.h"
 
 
-
+/*
 bool isNumber(const std::string& str) {
     return !str.empty() && std::all_of(str.begin(), str.end(), ::isdigit);
 }
+*/
 
 class MatamStory{
 private:
@@ -26,7 +27,7 @@ private:
 
     //////////////////////////////////////////////////////////////////
      static const int MAX_TURNS = 10;
-     static bool comparePlayers(const std::unique_ptr<Player>& a, const std::unique_ptr<Player>& b);
+     //static bool comparePlayers(const std::unique_ptr<Player>& a, const std::unique_ptr<Player>& b);
 
      //////////////////////////////////////////////////////////////////
     /**

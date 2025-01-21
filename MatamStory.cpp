@@ -1,21 +1,11 @@
 
 #include "MatamStory.h"
-#include "Events/SolarEclipse.h"
-#include "Events/PotionsMerchant.h"
-#include "Events/Slime.h"
-#include "Events/Snail.h"
-#include "Events/Barlog.h"
-#include "Events/Pack.h"
-#include "Players/Warrior.h"
-#include "Players/Magician.h"
-#include "Players/Archer.h"
-#include "Players/Responsible.h"
-#include "Players/RiskTaking.h"
-
 #include "Utilities.h"
-
-
-
+#include <sstream>
+#include <fstream>
+#include <iostream>
+#include <random>
+#include <stdexcept>
 
 
 std::unique_ptr<Character> createCharacter(const std::string& characterType) {
@@ -35,7 +25,7 @@ std::vector<string> extractPack(std::vector<string> words,int index)
     try
     {
          members = std::stoi(words[index + 1]);
-         for(int i = index + 2;i < words.size() && members > 0;){
+         for(std::vector<std::string>::size_type i = index + 2;i < words.size() && members > 0;){
             if(words[i] == "Pack"){
                 members--;
                 int tempmembers = std::stoi(words[i + 1]);
@@ -63,7 +53,7 @@ std::vector<string> extractPack(std::vector<string> words,int index)
     {
        throw std::invalid_argument("Invalid Events File");
     }
-    
+
 }
 
 unique_ptr<Pack> createPack(std::vector<string> pack)
@@ -75,16 +65,16 @@ unique_ptr<Pack> createPack(std::vector<string> pack)
     try
     {
         counter = std::stoi(pack[1]);
-        for(int i = 0;i < pack.size();){
+        for(std::vector<std::string>::size_type i = 0;i < pack.size();){
             if(pack[i] == "Pack")
             {
                 i += 2;
             }else{
-                if(pack[i] == "Barlog"){
-                   Balrog barlog;
-                   power += barlog.getPower();
-                   loot += barlog.getLoot();
-                   damage += barlog.getDamage();
+                if(pack[i] == "Balrog"){
+                   Balrog balrog;
+                   power += balrog.getPower();
+                   loot += balrog.getLoot();
+                   damage += balrog.getDamage();
 
             }else if(pack[i] == "Slime"){
                 Slime slime;
@@ -108,7 +98,7 @@ unique_ptr<Pack> createPack(std::vector<string> pack)
     {
         throw std::invalid_argument("Invalid Events File");
     }
-     return std::make_unique<Pack>(power, loot, damage);
+     return std::make_unique<Pack>(power, loot, damage, counter);
 }
 
 
@@ -125,7 +115,7 @@ MatamStory::MatamStory(std::istream& eventsStream, std::istream& playersStream) 
     }
     try
     {
-       for(int i = 0;i < events.size();){
+       for(std::vector<std::string>::size_type i = 0;i < events.size() ;){
            if(events[i] == "SolarEclipse"){
                m_events.push_back(std::make_unique<SolarEclipse>());
                i++;
@@ -138,7 +128,7 @@ MatamStory::MatamStory(std::istream& eventsStream, std::istream& playersStream) 
            }else if(events[i] == "Snail"){
                m_events.push_back(std::make_unique<Snail>());
                i++;
-           }else if(events[i] == "Barlog"){
+           }else if(events[i] == "Balrog"){
                m_events.push_back(std::make_unique<Balrog>());
                i++;
            }else if(events[i] == "Pack"){
@@ -172,19 +162,20 @@ MatamStory::MatamStory(std::istream& eventsStream, std::istream& playersStream) 
         }
     }
             if(role == "Warrior"){
-            m_players.push_back(std::make_unique<Player>(name, std::make_unique<Warrior>(name,createCharacter(character))));
+            m_players.push_back(std::make_unique<Warrior>(name, createCharacter(character)));
         }else if(role == "Magician"){
-            m_players.push_back(std::make_unique<Player>(name, std::make_unique<Magician>(name,createCharacter(character))));
+            m_players.push_back(std::make_unique<Magician>(name, createCharacter(character)));
         }else if(role == "Archer"){
-            m_players.push_back(std::make_unique<Player>(name, std::make_unique<Archer>(name,createCharacter(character))));
+            m_players.push_back(std::make_unique<Archer>(name, createCharacter(character)));
         }
         }
         catch(std::invalid_argument& e){
            throw std::invalid_argument("Invalid Players File");
         }
-        if(m_players.size() > 6 || m_players.size() < 2){
-            throw std::invalid_argument("Invalid Players File");
-        }
+
+    }
+    if(m_players.size() > 6 || m_players.size() < 2){
+        throw std::invalid_argument("Invalid Players File");
     }
     /*============================================*/
     this->m_turnIndex = 1;
@@ -217,6 +208,7 @@ void MatamStory::playRound() {
 
     /*===== TODO: Play a turn for each player =====*/
     for (const auto& player : m_players) {
+        if(!player->isKnockedOut())
         playTurn(*player);
     }
     /*=============================================*/
@@ -276,7 +268,7 @@ void MatamStory::play() {
 }
 
 ///  ////////////////////////////////////////////////////////////////////////
-bool MatamStory::comparePlayers(const std::unique_ptr<Player>& a, const std::unique_ptr<Player>& b) {
+bool comparePlayers(const std::unique_ptr<Player>& a, const std::unique_ptr<Player>& b) {
     if (a->getLevel() != b->getLevel()) {
         return a->getLevel() > b->getLevel(); 
     }
@@ -289,7 +281,7 @@ std::vector<std::unique_ptr<Player>> MatamStory::getSortedPlayers() const {
     
     std::vector<std::unique_ptr<Player>> sortedPlayers;
     for (const auto& player : m_players) {
-        sortedPlayers.push_back(std::make_unique<Player>(*player));
+        sortedPlayers.push_back(player->clone());
     }
 
     
