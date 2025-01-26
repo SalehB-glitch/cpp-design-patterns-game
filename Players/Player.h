@@ -83,6 +83,7 @@ Player(string name, unique_ptr<Character> character)
     void setCharacter(unique_ptr<Character> character);
     bool isKnockedOut() const;
 
+    static const int ZEROBUFF = 0;
     //////////////////////////////////////////////////////////////
 
     /**
@@ -135,7 +136,7 @@ Player(string name, unique_ptr<Character> character)
 class Warrior : public Player {
 public:
     static const int MINIMUM_DAMAGE = 10;
-
+    
     Warrior(std::string name, std::unique_ptr<Character> character);
     Warrior(const Warrior& other); // Copy constructor
 

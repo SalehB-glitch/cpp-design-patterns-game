@@ -89,8 +89,9 @@ public:
 
 class Pack : public Encounter {
     int m_count;
+    int m_balrogCounter = 0;
 public:
-    Pack(int power, int loot, int damage,int count) : Encounter(power, loot, damage),m_count(count) {}
+    Pack(int power, int loot, int damage,int count,int balrogCounter) : Encounter(power, loot, damage),m_count(count),m_balrogCounter(balrogCounter) {}
 
     string getType() const override {
         return "Pack";
@@ -98,6 +99,10 @@ public:
     virtual string getDescription() const override {
         return "Pack of " + std::to_string(m_count) + " members (power " + std::to_string(getPower()) + ", loot " + std::to_string(getLoot()) + ", damage " + std::to_string(getDamage()) + ")";
     };
+
+    int getBalrogCounter() const{
+        return m_balrogCounter;
+    }
 };
 
 
@@ -135,6 +140,9 @@ public:
         int currpower = getPower();
         powerUp();
         return player.playEncounter(currpower,getDamage(),getLoot());
+    }
+    void powerMultiply(int mul) {
+        setPower(getPower() + (mul * 2));
     }
 };
 

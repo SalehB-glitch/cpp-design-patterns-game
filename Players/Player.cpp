@@ -77,6 +77,10 @@ Character& Player::getCharacter() const {
 
 string Player::playSolarEclipse(int buff){
     setForce(getForce() - buff);
+    if(getForce() < 0){
+        setForce(0);
+        return getSolarEclipseMessage(*this,ZEROBUFF);
+    }
     return getSolarEclipseMessage(*this,-buff);
 }
 
@@ -151,6 +155,7 @@ std::string RiskTaking::playPotionsMerchant(Player& player, int cost, int heal){
     }
     if (player.getHealthPoints() < MINIMUM_HP) {
         player.heal(heal);
+        player.decreaseCoins(cost);
         counter++;
         return getPotionsPurchaseMessage(player, counter);
     }

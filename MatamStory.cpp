@@ -1,4 +1,3 @@
-
 #include "MatamStory.h"
 #include "Utilities.h"
 #include <sstream>
@@ -24,11 +23,18 @@ std::vector<string> extractPack(std::vector<string> words,int index)
     int members = 0;
     try
     {
-         members = std::stoi(words[index + 1]);
-         for(std::vector<std::string>::size_type i = index + 2;i < words.size() && members > 0;){
+        size_t pos;
+        members = std::stoi(words[index + 1], &pos);
+        if (pos != words[index + 1].length() || members < 0) {
+            throw std::invalid_argument("Invalid Events File");
+        }
+        for(std::vector<std::string>::size_type i = index + 2;i < words.size() && members > 0;){
             if(words[i] == "Pack"){
                 members--;
-                int tempmembers = std::stoi(words[i + 1]);
+                int tempmembers = std::stoi(words[i + 1], &pos);
+                if (pos != words[i + 1].length() || tempmembers < 0) {
+                    throw std::invalid_argument("Invalid Events File");
+                }
                 if(tempmembers < 2){
                     throw std::invalid_argument("Invalid Events File");
                 }
@@ -62,27 +68,39 @@ unique_ptr<Pack> createPack(std::vector<string> pack)
     int loot = 0;
     int damage = 0;
     int counter = 0;
+    int balrogCounter = 0;
+    Balrog balrog2;
     try
     {
-        counter = std::stoi(pack[1]);
+        // size_t pos;
+        // Balrog balrog2;
+        // counter = std::stoi(pack[1], &pos);
+        // if (pos != pack[1].length() || counter < 0) {
+        //     throw std::invalid_argument("Invalid Events File");
+        // }
+        
         for(std::vector<std::string>::size_type i = 0;i < pack.size();){
             if(pack[i] == "Pack")
             {
                 i += 2;
             }else{
                 if(pack[i] == "Balrog"){
+                   counter++;
                    Balrog balrog;
                    power += balrog.getPower();
                    loot += balrog.getLoot();
                    damage += balrog.getDamage();
+                   balrogCounter++;
 
             }else if(pack[i] == "Slime"){
+                counter++;
                 Slime slime;
                 power += slime.getPower();
                 loot += slime.getLoot();
                 damage += slime.getDamage();
 
             }else if(pack[i] == "Snail"){
+                counter++;
                 Snail snail;
                 power += snail.getPower();
                 loot += snail.getLoot();
@@ -94,11 +112,15 @@ unique_ptr<Pack> createPack(std::vector<string> pack)
             i++;
         }
     }
+    // if(balrogCounter > 0)
+    //     {
+    //        balrog2.powerMultiply(balrogCounter * 2);
+    //     }
     }catch(const std::exception& e)
     {
         throw std::invalid_argument("Invalid Events File");
-    }
-     return std::make_unique<Pack>(power, loot, damage, counter);
+    }   
+     return std::make_unique<Pack>(power, loot, damage, counter, balrogCounter);
 }
 
 
@@ -195,6 +217,7 @@ void MatamStory::playTurn(Player& player) {
     m_events.pop_front();
     printTurnDetails(m_turnIndex, player, *event);
     printTurnOutcome(event->playEvent(player));
+
     if(player.getLevel() == MAX_TURNS){
         winner = true;
     }
