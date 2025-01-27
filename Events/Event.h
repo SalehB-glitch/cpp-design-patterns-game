@@ -103,6 +103,16 @@ public:
     int getBalrogCounter() const{
         return m_balrogCounter;
     }
+    void powerUp() {
+        setPower(getPower() + (getBalrogCounter() * 2));
+    }
+
+    virtual string playEvent(Player& player) override {
+        int currpower = getPower();
+        powerUp();
+        return player.playEncounter(currpower,getDamage(),getLoot());
+    }
+    
 };
 
 

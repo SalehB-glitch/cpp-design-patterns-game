@@ -217,7 +217,7 @@ void MatamStory::playTurn(Player& player) {
     m_events.pop_front();
     printTurnDetails(m_turnIndex, player, *event);
     printTurnOutcome(event->playEvent(player));
-
+    // Check if the event is of type Pack and adjust Balrog power
     if(player.getLevel() == MAX_TURNS){
         winner = true;
     }
