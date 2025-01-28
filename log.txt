@@ -1,0 +1,355 @@
+* commit 32a4674d6bf01db1edd8a1b505967847e4cbed8d
+| Author: B-Saleh <salehbakri61@hotmail.com>
+| Date:   Tue Jan 28 17:33:54 2025 +0200
+| 
+|     final update(convenntions,unnecessary)
+| 
+|  .gitmodules                   |   6 -
+|  .vscode/c_cpp_properties.json |  16 ---
+|  .vscode/settings.json         |  51 -------
+|  MatamStory                    | Bin 262088 -> 0 bytes
+|  MatamStory.cpp                |  10 --
+|  log.txt                       | 289 ----------------------------------------
+|  6 files changed, 372 deletions(-)
+|   
+*   commit abbf2753ee148e9aafdc830bbf8fcd843f14fb21
+|\  Merge: 66d4cd8 6489457
+| | Author: B-Saleh <salehbakri61@hotmail.com>
+| | Date:   Tue Jan 28 17:26:27 2025 +0200
+| | 
+| |     Merge remote-tracking branch 'origin/main'
+| | 
+| * commit 6489457d5f1b743d5700a9ad24cb7ba30a6a4741
+| | Author: safwan <safwan.19@outlook.com>
+| | Date:   Mon Jan 27 12:28:07 2025 +0200
+| | 
+| |     all tests now run succesfully
+| | 
+| |  .gitmodules        |   6 +++---
+| |  Events/Event.h     |  10 ++++++++++
+| |  MatamGenericTester |   2 +-
+| |  MatamStory         | Bin 261936 -> 262088 bytes
+| |  MatamStory.cpp     |   2 +-
+| |  MatamStoryTest     | Bin 948688 -> 949336 bytes
+| |  test_results.html  |  26 ++++++++++++++++----------
+| |  7 files changed, 31 insertions(+), 15 deletions(-)
+| | 
+* | commit 66d4cd83c5cf4c4fa7653d470f59dc18148f4ee0
+|/  Author: B-Saleh <salehbakri61@hotmail.com>
+|   Date:   Tue Jan 28 17:24:44 2025 +0200
+|   
+|       put help function in privavte section
+|   
+|    MatamStory.cpp | 8 ++++----
+|    MatamStory.h   | 3 +++
+|    2 files changed, 7 insertions(+), 4 deletions(-)
+| 
+* commit c828faad05ca448892ecc637fe3c7ce7e07f3a01
+| Author: safwan <safwan.19@outlook.com>
+| Date:   Sun Jan 26 17:56:56 2025 +0200
+| 
+|     remain the balrog and pack proplem
+| 
+|  .gitmodules           |   6 +
+|  .vscode/settings.json |   3 +-
+|  Events/Event.h        |  10 +-
+|  MatamGenericTester    |   1 +
+|  MatamStory            | Bin 261928 -> 261936 bytes
+|  MatamStory.cpp        |  37 ++-
+|  MatamStoryTest        | Bin 0 -> 948688 bytes
+|  Players/Player.cpp    |   5 +
+|  Players/Player.h      |   3 +-
+|  TechnionMatam         |   1 +
+|  log.txt               |  89 +++++++
+|  test_results.html     | 638 ++++++++++++++++++++++++++++++++++++++++++++++++
+|  12 files changed, 783 insertions(+), 10 deletions(-)
+| 
+* commit f00dd5e3bb1bc917fea7c5208b4470475b3309c6
+| Author: safwan <safwan.19@outlook.com>
+| Date:   Tue Jan 21 19:40:49 2025 +0200
+| 
+|     fixing the matam from saleh pc
+| 
+|  MatamStory     | Bin 0 -> 261928 bytes
+|  MatamStory.cpp |  60 +++++++++++++++-------------------
+|  MatamStory.h   |   5 +--
+|  test1.out      |  96 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
+|  test2.out      |   1 +
+|  test3.out      |   1 +
+|  6 files changed, 127 insertions(+), 36 deletions(-)
+| 
+* commit 999d589c3e207f29471ea233e23f47a68d2476ea
+| Author: safwan <safwan.19@outlook.com>
+| Date:   Tue Jan 21 19:39:45 2025 +0200
+| 
+|     fixing the events
+| 
+|  Events/Event.h    | 18 +++++++++++++-----
+|  Events/Events.cpp |  0
+|  2 files changed, 13 insertions(+), 5 deletions(-)
+| 
+* commit c8fdfc407ae4f1bd4ea367de7ef1cfa22936e583
+| Author: safwan <safwan.19@outlook.com>
+| Date:   Tue Jan 21 19:21:41 2025 +0200
+| 
+|     deleting the classes we changed
+| 
+|  Events/Barlog.h          | 12 ------------
+|  Events/Encounter.h       | 29 -----------------------------
+|  Events/Pack.h            | 16 ----------------
+|  Events/PotionsMerchant.h | 24 ------------------------
+|  Events/Slime.h           | 12 ------------
+|  Events/Snail.h           | 12 ------------
+|  Events/SolarEclipse.h    | 21 ---------------------
+|  7 files changed, 126 deletions(-)
+|   
+*   commit 0470874715c43b826a9dd7e652a7c646c05d32bb
+|\  Merge: 3ebb772 2f1a025
+| | Author: safwan <safwan.19@outlook.com>
+| | Date:   Tue Jan 21 19:19:57 2025 +0200
+| | 
+| |     final change events
+| | 
+| * commit 2f1a0256fff1016f35f188977fca3199eb2ffc50
+| | Author: B-Saleh <salehbakri61@hotmail.com>
+| | Date:   Tue Jan 21 19:05:12 2025 +0200
+| | 
+| |     update the Events
+| | 
+| |  Events/Event.h | 124 +++++++++++++++++++++++++++++++++++++++++++++++++----
+| |  1 file changed, 115 insertions(+), 9 deletions(-)
+| | 
+* | commit 3ebb7728519b6624f03f2bf0753f341fbcbc9497
+|/  Author: safwan <safwan.19@outlook.com>
+|   Date:   Tue Jan 21 19:10:12 2025 +0200
+|   
+|       finishing players
+|   
+|    Players/Player.cpp | 195 +++++++++++++++++++++++++++++++++++++++++++------
+|    Players/Player.h   |  84 +++++++++++++++++++--
+|    2 files changed, 252 insertions(+), 27 deletions(-)
+| 
+* commit 4d5af6d06d1fbc0e89d7e8812b41138252ab49f6
+| Author: safwan <safwan.19@outlook.com>
+| Date:   Tue Jan 21 18:52:39 2025 +0200
+| 
+|     changing first the player class with the same code but different uml so just copy paste and change couple of things
+| 
+|  Players/Archer.h    | 16 ----------------
+|  Players/Character.h | 23 -----------------------
+|  2 files changed, 39 deletions(-)
+| 
+* commit 15058d3bfb659b270c4a695a418be492b7737b72
+| Author: safwan <safwan.19@outlook.com>
+| Date:   Tue Jan 21 18:42:48 2025 +0200
+| 
+|     changing the uml
+| 
+|  Players/Character.h   |   3 +-
+|  Players/Magician.h    |  20 -----
+|  Players/Responsible.h |  26 -------
+|  Players/RiskTaking.h  |  25 ------
+|  Players/Warrior.h     |  37 ---------
+|  log.txt               | 200 ++++++++++++++++++++++++++++++++++++++++++++++++
+|  6 files changed, 202 insertions(+), 109 deletions(-)
+| 
+* commit 0b3c2d1a9ab28484f6c9d6688cdab17b6ccf78d3
+| Author: safwan <safwan.19@outlook.com>
+| Date:   Thu Jan 16 12:47:42 2025 +0200
+| 
+|     fixing include1
+| 
+|  .vscode/c_cpp_properties.json | 16 ++++++++++++++++
+|  Events/Event.h                |  3 ++-
+|  MatamStory.cpp                | 19 +++++++++++++++++++
+|  Players/Archer.h              |  3 ---
+|  Players/Character.h           | 18 +++++++++++-------
+|  Players/Magician.h            |  3 ---
+|  Players/Player.cpp            | 19 ++++++++++++++++++-
+|  Players/Player.h              | 15 +--------------
+|  Players/RiskTaking.h          |  3 ---
+|  Players/Warrior.h             |  5 ++---
+|  10 files changed, 69 insertions(+), 35 deletions(-)
+| 
+* commit a0ed2a7ccc627cc3986030d9175cc01ec31f24fd
+| Author: safwan <safwan.19@outlook.com>
+| Date:   Sun Jan 12 22:17:19 2025 +0200
+| 
+|     ...
+| 
+|  .vscode/settings.json | 50 +++++++++++++++++++++++++++++++++++++++++++++++++
+|  Players/Archer.h      |  6 ++++--
+|  Players/Character.h   |  5 +++--
+|  Players/Magician.h    |  7 +++++--
+|  Players/Player.cpp    |  1 +
+|  Players/Player.h      | 23 +++++++++++------------
+|  Players/Responsible.h |  2 +-
+|  Players/RiskTaking.h  |  7 ++++++-
+|  Players/Warrior.h     |  8 +++++---
+|  9 files changed, 86 insertions(+), 23 deletions(-)
+| 
+* commit 70559a79726554bdc275d51b14f80d84a086c20d
+| Author: safwan <safwan.19@outlook.com>
+| Date:   Sun Jan 12 21:27:00 2025 +0200
+| 
+|     impleminting the matamstory.cpp
+| 
+|  Events/Event.h        |   6 ++
+|  MatamStory.cpp        | 225 ++++++++++++++++++++++++++++++++++++++++++++++--
+|  MatamStory.h          |  23 ++++-
+|  Players/Character.h   |   2 +-
+|  Players/Player.cpp    |   4 +
+|  Players/Player.h      |  19 +++-
+|  Players/Responsible.h |   1 +
+|  Players/RiskTaking.h  |   1 +
+|  8 files changed, 267 insertions(+), 14 deletions(-)
+| 
+* commit daf348d636e3f4f503a422de4f096cf19477f850
+| Author: safwan <safwan.19@outlook.com>
+| Date:   Sat Jan 11 17:58:34 2025 +0200
+| 
+|     implementing the playEvent
+| 
+|  Events/Encounter.h       | 4 ++++
+|  Events/Event.h           | 2 ++
+|  Events/PotionsMerchant.h | 4 ++++
+|  Events/SolarEclipse.h    | 7 +++++--
+|  Players/Player.cpp       | 5 +++++
+|  Players/Player.h         | 1 +
+|  6 files changed, 21 insertions(+), 2 deletions(-)
+| 
+* commit ab83cb04dcf7095977a94d45ce02788317861ac6
+| Author: safwan <safwan.19@outlook.com>
+| Date:   Sat Jan 11 17:35:30 2025 +0200
+| 
+|     implementing play encounter and play solar play potion in player
+| 
+|  Events/Event.h     |  1 +
+|  Players/Magician.h |  5 +++++
+|  Players/Player.cpp | 40 ++++++++++++++++++++++++++++++++++++++++
+|  Players/Player.h   |  9 +++++++++
+|  Players/Warrior.h  | 13 +++++++++++++
+|  5 files changed, 68 insertions(+)
+| 
+* commit c024270f78f91cff9a8329e4d9a7c13ef7c660b5
+| Author: safwan <safwan.19@outlook.com>
+| Date:   Sat Jan 11 14:27:06 2025 +0200
+| 
+|     fixing bug
+| 
+|  Players/Character.h | 1 -
+|  1 file changed, 1 deletion(-)
+| 
+* commit c385a41ebe14823940a92abbb787a804da3938ff
+| Author: safwan <safwan.19@outlook.com>
+| Date:   Sat Jan 11 14:26:16 2025 +0200
+| 
+|     adding the playPotion function to class charachter
+| 
+|  Players/Character.h   |  7 +++++++
+|  Players/Player.cpp    | 15 +++++++++++++++
+|  Players/Player.h      |  3 +++
+|  Players/Responsible.h | 15 +++++++++++++++
+|  Players/RiskTaking.h  | 12 ++++++++++++
+|  5 files changed, 52 insertions(+)
+| 
+* commit 7a7b2bdbcc4fe5d17312664de7fc80915c1669f6
+| Author: safwan <safwan.19@outlook.com>
+| Date:   Sat Jan 11 12:17:31 2025 +0200
+| 
+|     adding pack class
+| 
+|  Events/Encounter.h |  4 ++--
+|  Events/Pack.h      | 16 ++++++++++++++++
+|  2 files changed, 18 insertions(+), 2 deletions(-)
+| 
+* commit a2d85904b93a4c5fa22e12bce61288c16857ab6f
+| Author: safwan <safwan.19@outlook.com>
+| Date:   Sat Jan 11 01:49:00 2025 +0200
+| 
+|     adding and implementing the events polymorphic structure
+| 
+|  Events/Barlog.h          | 12 ++++++++++++
+|  Events/Encounter.h       | 25 +++++++++++++++++++++++++
+|  Events/Event.h           |  6 ++++--
+|  Events/PotionsMerchant.h | 20 ++++++++++++++++++++
+|  Events/Slime.h           | 12 ++++++++++++
+|  Events/Snail.h           | 12 ++++++++++++
+|  Events/SolarEclipse.h    | 18 ++++++++++++++++++
+|  7 files changed, 103 insertions(+), 2 deletions(-)
+| 
+* commit 2694a7a0a928e639dd7fc1883cf208ed66793176
+| Author: safwan <safwan.19@outlook.com>
+| Date:   Sat Jan 11 01:06:12 2025 +0200
+| 
+|     implement player.cpp
+| 
+|  Players/Player.cpp | 27 +++++++++++++++++++++++++++
+|  1 file changed, 27 insertions(+)
+| 
+* commit bb00eeb6c65a36fba46f44e1a17923f23bc99810
+| Author: safwan <safwan.19@outlook.com>
+| Date:   Sat Jan 11 00:57:13 2025 +0200
+| 
+|     impleminting the derived classes for player and charachter
+| 
+|  MatamStory.h          |  2 +-
+|  Players/Archer.h      | 13 ++++++++++---
+|  Players/Character.h   |  4 +++-
+|  Players/Job.h         |  9 ---------
+|  Players/Magician.h    | 11 ++++++++---
+|  Players/Player.h      | 32 +++++++++++++++++++++++++-------
+|  Players/Responsible.h |  6 +++---
+|  Players/RiskTaking.h  |  6 +++---
+|  Players/Warrior.h     | 19 ++++++++++++++++---
+|  9 files changed, 69 insertions(+), 33 deletions(-)
+| 
+* commit 9f9c2760b25c83d421fa164bc2cf19327866132a
+| Author: safwan <safwan.19@outlook.com>
+| Date:   Sat Jan 11 00:14:47 2025 +0200
+| 
+|     adding all the needed classes for player
+| 
+|  Players/Archer.h      | 10 ++++++++++
+|  Players/Character.h   |  9 +++++++++
+|  Players/Job.h         |  9 +++++++++
+|  Players/Magician.h    | 10 ++++++++++
+|  Players/Player.h      | 14 ++++++++++++++
+|  Players/Responsible.h | 10 ++++++++++
+|  Players/RiskTaking.h  | 10 ++++++++++
+|  Players/Warrior.h     | 10 ++++++++++
+|  8 files changed, 82 insertions(+)
+| 
+* commit 2469c7939e82ddd31c0371f77ebe736f5d216c43
+| Author: safwan <safwan.19@outlook.com>
+| Date:   Fri Jan 10 23:58:18 2025 +0200
+| 
+|     starting the code and decideng which uml to use
+| 
+|  MatamStory.h | 5 +++++
+|  1 file changed, 5 insertions(+)
+| 
+* commit e65cb690f7044aedc8733169322c2eb8d3229be2
+  Author: Safwan Qasqas <103423210+Safwan-Q@users.noreply.github.com>
+  Date:   Fri Jan 10 23:45:02 2025 +0200
+  
+      Add files via upload
+  
+   Events/Event.h       |  14 +++++
+   MatamStory.cpp       |  74 +++++++++++++++++++++++++
+   MatamStory.h         |  55 +++++++++++++++++++
+   Players/Player.h     |  51 +++++++++++++++++
+   README.md            |   7 +++
+   Utilities.cpp        | 117 +++++++++++++++++++++++++++++++++++++++
+   Utilities.h          | 146 +++++++++++++++++++++++++++++++++++++++++++++++++
+   main.cpp             |  40 ++++++++++++++
+   tests/test1.events   |   5 ++
+   tests/test1.expected |  96 ++++++++++++++++++++++++++++++++
+   tests/test1.players  |   3 +
+   tests/test2.events   |   4 ++
+   tests/test2.expected |   1 +
+   tests/test2.players  |   3 +
+   tests/test3.events   |   5 ++
+   tests/test3.expected |   1 +
+   tests/test3.players  |   2 +
+   17 files changed, 624 insertions(+)
