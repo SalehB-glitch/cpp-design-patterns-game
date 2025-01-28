@@ -52,7 +52,6 @@ private:
      * @return - true if the game is over, false otherwise
     */
     bool isGameOver() const;
-
     std::unique_ptr<Character> createCharacter(const std::string& characterType);
     std::vector<string> extractPack(std::vector<string> words,int index);
     unique_ptr<Pack> createPack(std::vector<string> pack);
