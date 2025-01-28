@@ -72,12 +72,6 @@ unique_ptr<Pack> MatamStory::createPack(std::vector<string> pack)
     Balrog balrog2;
     try
     {
-        // size_t pos;
-        // Balrog balrog2;
-        // counter = std::stoi(pack[1], &pos);
-        // if (pos != pack[1].length() || counter < 0) {
-        //     throw std::invalid_argument("Invalid Events File");
-        // }
         
         for(std::vector<std::string>::size_type i = 0;i < pack.size();){
             if(pack[i] == "Pack")
@@ -112,10 +106,6 @@ unique_ptr<Pack> MatamStory::createPack(std::vector<string> pack)
             i++;
         }
     }
-    // if(balrogCounter > 0)
-    //     {
-    //        balrog2.powerMultiply(balrogCounter * 2);
-    //     }
     }catch(const std::exception& e)
     {
         throw std::invalid_argument("Invalid Events File");
