@@ -7,7 +7,7 @@
 #include <stdexcept>
 
 
-std::unique_ptr<Character> createCharacter(const std::string& characterType) {
+std::unique_ptr<Character> MatamStory::createCharacter(const std::string& characterType) {
     if (characterType == "Responsible") {
         return std::make_unique<Responsible>();
     } else if (characterType == "RiskTaking") {
@@ -16,7 +16,7 @@ std::unique_ptr<Character> createCharacter(const std::string& characterType) {
     return nullptr;
 }
 
-std::vector<string> extractPack(std::vector<string> words,int index)
+std::vector<string> MatamStory::extractPack(std::vector<string> words,int index)
 {
     std::vector<string> pack;
     int size = 2;
@@ -62,7 +62,7 @@ std::vector<string> extractPack(std::vector<string> words,int index)
 
 }
 
-unique_ptr<Pack> createPack(std::vector<string> pack)
+unique_ptr<Pack> MatamStory::createPack(std::vector<string> pack)
 {
     int power = 0;
     int loot = 0;
@@ -217,7 +217,7 @@ void MatamStory::playTurn(Player& player) {
     m_events.pop_front();
     printTurnDetails(m_turnIndex, player, *event);
     printTurnOutcome(event->playEvent(player));
-
+    // Check if the event is of type Pack and adjust Balrog power
     if(player.getLevel() == MAX_TURNS){
         winner = true;
     }
